@@ -1,0 +1,17 @@
+# Local files and editor backups
+.DS_Store
+._*
+*~
+*.swp
+*.nb~
+*.nb.bak
+
+# Python and MadGraph caches
+__pycache__/
+*.py[cod]
+*.pkl
+*.pkl.gz
+
+# Wolfram kernel caches and logs
+*.mx
+*.log
