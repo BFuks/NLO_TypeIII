@@ -8,9 +8,8 @@ and neutral Majorana lepton share the mass parameter `MSigma`.
 
 ## Load the model
 
-In a fresh Mathematica kernel, set the two paths below to your FeynRules
-installation and this repository. Load the reduced Standard Model first.
-The second file defines the full lepton sector.
+In a fresh Mathematica kernel, adjust the two paths below and load the
+reduced Standard Model before the Type III lepton sector.
 
 ```mathematica
 $FeynRulesPath = "/path/to/FeynRules";
@@ -23,15 +22,12 @@ LoadRestriction["DiagonalCKM.rst", "Massless_5f.rst"];
 ```
 
 [`type_iii.fr`](type_iii.fr) defines the Lagrangian `LTypeIII` as a list of
-five terms. To inspect the Yukawa vertices alone, run
-`FeynmanRules[LYukawa, FlavorExpand -> True]`.
-
-The optional [CKM](DiagonalCKM.rst) and [five-flavour](Massless_5f.rst)
+five terms. The optional [CKM](DiagonalCKM.rst) and [five-flavour](Massless_5f.rst)
 restrictions set the CKM matrix to the identity and neglect the masses and
-Yukawa couplings of the five light quarks, the electron and the muon.
+SM Yukawa couplings of the five light quarks, the electron and the muon.
 They retain the top and tau masses and leave the neutrino sector unchanged.
 
-## Parameters and particle names
+## Model parameters
 
 | Quantity | FeynRules symbol | Les Houches input |
 | --- | --- | --- |
@@ -42,19 +38,15 @@ They retain the top and tau masses and leave the neutrino sector unchanged.
 | Neutrino mass-squared differences in GeV² | `dmsq21`, `dmsq31` | `MNU 2`, `3` |
 | Mixing angles and CP phases in radians | `th12`, `th23`, `th13`, `delCP`, `phiM1`, `phiM2` | `PMNS 1` through `6` |
 
-The triplet Yukawas are real. The mixing matrices use a small-mixing expansion
-in $v y_\Sigma/M_\Sigma$. See [Section II.2 of the paper](https://arxiv.org/pdf/2301.03640#page=3)
+The triplet Yukawa couplings are real. The mixing matrices are expanded in
+$v y_\Sigma/M_\Sigma$. See [Section II.2 of the paper](https://arxiv.org/pdf/2301.03640)
 for the conventions and the light-neutrino inputs.
 
 ## Five-flavour UFO
 
-The repository currently contains the corrected model sources. The
-regenerated NLO UFO is pending. The original November 2022 export predates
-the Yukawa correction described below.
-
-With the regenerated directory `TypeIII_NLO_5fns_UFO/` installed under
-`MG5_aMC/models/`, the following MadGraph5_aMC@NLO commands generate
-charged-triplet pair production at NLO in QCD.
+Copy `TypeIII_NLO_5fns_UFO/` into `MG5_aMC/models/`. To generate a pair of
+charged triplet leptons at NLO in QCD, run the following commands in
+MadGraph5_aMC@NLO.
 
 ```text
 import model TypeIII_NLO_5fns_UFO
@@ -63,43 +55,16 @@ generate p p > sig+ sig- [QCD]
 output pp_SigmaPair_NLO
 ```
 
-The neutral state is `Sig0` (PDG 9000018). The five-flavour scheme requires
-a compatible PDF set. A tree-level FeynRules export alone lacks the UV and
-rational counterterms needed for the NLO calculation.
+The neutral state is `Sig0` (PDG 9000018). Use a five-flavour NLO PDF set.
+The NLO calculation requires a UFO with UV counterterms and $R_2$ vertices.
 
 ## Leptonic Yukawa correction
 
-Relative to the [original FeynRules sources](https://cp3.irmp.ucl.ac.be/projects/feynrules/wiki/NLOModels),
-this revision reverses the signs of both lepton terms in `LYukawa`. It keeps
-the mass term, mixing matrices and gauge currents fixed. The correction also
-applies to the Goldstone interactions.
-
-With only $y_{\Sigma 2}$ nonzero, the leading Feynman rules for
-$h\overline{\Sigma^-}\mu$ and $Z\overline{\Sigma^-}\mu$ are
-
-$$
--i y_{\Sigma 2} P_L, \qquad
-+i \frac{g}{2c_W} \frac{v y_{\Sigma 2}}{M_\Sigma} \gamma^\mu P_L.
-$$
-
-This relative sign cancels the leading energy growth in
-$Z_L Z_L \to \Sigma^-\mu^+$ and $W_L^+ W_L^- \to \Sigma^-\mu^+$.
-Changing the sign of
-`YSIGMA 2` reverses both vertices and leaves their relative sign unchanged.
-
-Run the [vertex check](validation/check_ufo.py) from the repository root with
-Python 3.8 or later. It uses only the standard library.
-
-```sh
-python3 validation/check_ufo.py /path/to/TypeIII_NLO_5fns_UFO
-```
-
-With no argument the script looks for `TypeIII_NLO_5fns_UFO/` in this
-repository. It checks the Higgs and Z vertices for both charge assignments,
-the tau Yukawa, the Higgs couplings to WW and ZZ, and the neutral Goldstone
-vertices when present. It uses a small muon mixing to isolate the leading
-terms. The check covers tree-level coefficients and Lorentz structures.
-It does not test the NLO counterterms or the full scattering amplitudes.
+This version corrects the signs of both leptonic Yukawa interactions in the
+[original implementation](https://cp3.irmp.ucl.ac.be/projects/feynrules/wiki/NLOModels),
+including the corresponding Goldstone couplings. At leading order in the
+heavy–light mixing, the Higgs and gauge contributions now cancel the terms
+that grow with energy in $Z_L Z_L \to \Sigma^-\mu^+$ and $W_L^+ W_L^- \to \Sigma^-\mu^+$.
 
 ## Citation
 
