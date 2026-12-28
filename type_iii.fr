@@ -205,8 +205,8 @@ LFermions := Block[{ii,ff,mu, Lleptons, Lquarks, Ltot},
 LYukawa := Block[{sp,hh,ii,jj,ll,cc,ff1,ff2,ff3,Lleptons,Lquarks,Ltot},
 
   (* leptons *)
-  Lleptons = yl[ff1,ff2]*LLw[sp,ii,ff1].ERw[sp,ff2]*Phibar[ii] \
-    +  2*ySigma[ff1]*Eps[ii, jj]*Phi[jj]*Ta[hh,ii,ll]*Sigw[sp,hh].LLw[sp, ll, ff1];
+  Lleptons = -yl[ff1,ff2]*LLw[sp,ii,ff1].ERw[sp,ff2]*Phibar[ii] \
+    -  2*ySigma[ff1]*Eps[ii, jj]*Phi[jj]*Ta[hh,ii,ll]*Sigw[sp,hh].LLw[sp, ll, ff1];
   Lleptons = ExpandIndices[Lleptons, FlavorExpand -> {SU2W, SU2D}] /. ySigma[ii_?(Head[#] =!= Index &)] -> ySigma[Index[Generation, ii]];
   Lleptons = OptimizeIndex /@ Expand[WeylToDirac[Lleptons]];
 
